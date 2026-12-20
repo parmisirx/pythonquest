@@ -1,0 +1,446 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #100d20;
+  color: #f4edff;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 17px;
+  color: white;
+  background: #7953c6;
+  transition: .2s;
+}
+
+button:hover {
+  background: #9975e4;
+  transform: translateY(-2px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 50% 20%, #44306e, transparent 55%),
+    #100d20;
+}
+
+.intro-card {
+  width: min(440px, 100%);
+  text-align: center;
+  padding: 38px 25px;
+  border: 1px solid #8061b7;
+  border-radius: 25px;
+  background: #211a37;
+  box-shadow: 0 15px 60px #0008;
+}
+
+.logo {
+  color: #d7bdff;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.intro-card h1 {
+  margin-top: 30px;
+}
+
+.intro-card p {
+  color: #c1b2dc;
+}
+
+.intro-card label,
+.editor-card label {
+  display: block;
+  text-align: right;
+  margin: 20px 0 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  background: #171326;
+  border: 1px solid #574578;
+  border-radius: 10px;
+  outline: none;
+}
+
+#start-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+#game-screen {
+  max-width: 1050px;
+  margin: auto;
+  padding: 15px;
+}
+
+.topbar, .player-panel, .world-panel,
+.tool-panel, .chapters-panel {
+  background: #211a37;
+  border: 1px solid #44345f;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 15px;
+}
+
+.topbar, .player-panel, .world-heading,
+.stats, .tool-panel, .movement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar strong {
+  display: block;
+  color: #dfcaff;
+  letter-spacing: 2px;
+}
+
+.topbar small, .player-panel small {
+  display: block;
+  color: #b7a9ce;
+}
+
+.stats {
+  color: #f8d982;
+}
+
+.player-panel > span {
+  font-size: 35px;
+}
+
+.progress-area {
+  width: 35%;
+}
+
+.progress-track {
+  height: 9px;
+  background: #100d20;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background: #a98ae8;
+  transition: .4s;
+}
+
+.progress-area small {
+  margin-top: 5px;
+}
+
+.world-heading h2 {
+  margin: 4px 0;
+}
+
+.world-heading small {
+  color: #b9a7d7;
+}
+
+.world-scene {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 15px;
+  margin-top: 15px;
+  background: linear-gradient(#292650, #7770a0 75%, #344d48 75%);
+}
+
+.world-scene.forest {
+  background: linear-gradient(#172d40, #55766c 75%, #244438 75%);
+}
+
+.world-scene.mountains {
+  background: linear-gradient(#172d42, #829bb6 75%, #d2e1ed 75%);
+}
+
+.world-scene.kingdom {
+  background: linear-gradient(#291b49, #8064a1 75%, #4b3b58 75%);
+}
+
+.world-scene.castle {
+  background: linear-gradient(#111c3d, #57568c 75%, #30304f 75%);
+}
+
+.scene-sky {
+  text-align: center;
+  padding: 15px;
+  font-size: 23px;
+  color: #fff2bd;
+}
+
+.scene-decor {
+  position: absolute;
+  bottom: 60px;
+  width: 100%;
+  text-align: center;
+  font-size: 55px;
+}
+
+.character {
+  position: absolute;
+  bottom: 60px;
+  font-size: 43px;
+  z-index: 2;
+  transition: left .2s, right .2s;
+}
+
+#mentor-character {
+  left: 18%;
+}
+
+.player {
+  left: 48%;
+}
+
+.byte {
+  left: 61%;
+  font-size: 34px;
+}
+
+.scene-ground {
+  position: absolute;
+  bottom: 0;
+  height: 55px;
+  width: 100%;
+  background: #263d36;
+}
+
+.movement {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.movement small {
+  width: 100%;
+  text-align: center;
+  color: #a99abf;
+}
+
+.movement button {
+  min-width: 42px;
+}
+
+.world-message {
+  padding: 13px;
+  background: #171326;
+  border-radius: 10px;
+  color: #d6c6f4;
+  margin: 12px 0;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.action-buttons button {
+  flex: 1;
+}
+
+.tool-panel {
+  justify-content: center;
+}
+
+.tool-panel button {
+  flex: 1;
+}
+
+.chapters-panel h3 {
+  margin-top: 0;
+}
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.chapter {
+  min-height: 100px;
+  background: #302449;
+  border: 1px solid #5b477e;
+  font-size: 28px;
+}
+
+.chapter span {
+  display: block;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.chapter.active {
+  border: 2px solid #d5bdff;
+  background: #49356c;
+}
+
+.chapter.locked {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  background: #080611d9;
+}
+
+.popup-card {
+  width: min(510px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 25px;
+  border: 1px solid #765ca5;
+  border-radius: 20px;
+  background: #211a37;
+  box-shadow: 0 15px 50px #0009;
+}
+
+.popup-card h2 {
+  color: #e1ccff;
+}
+
+.close-button {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 6px 11px;
+  background: #49345e;
+}
+
+.big-icon {
+  font-size: 45px;
+  text-align: center;
+}
+
+.lesson-box {
+  background: #171326;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.lesson-box strong {
+  color: #d5b9ff;
+}
+
+pre {
+  direction: ltr;
+  text-align: left;
+  white-space: pre-wrap;
+  color: #9ee8bd;
+}
+
+.editor-card textarea {
+  direction: ltr;
+  text-align: left;
+  min-height: 125px;
+  resize: vertical;
+  font-family: monospace;
+}
+
+.secondary {
+  margin: 10px 0;
+  background: #51416c;
+}
+
+#hint-message {
+  color: #f4d98c;
+}
+
+#code-result {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.map-regions {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.map-region {
+  text-align: right;
+  background: #302449;
+}
+
+.map-region:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.notification {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #6848a1;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 20;
+}
+
+.notification.show {
+  opacity: 1;
+}
+
+#success-reward {
+  color: #f3d982;
+}
+
+@media (max-width: 600px) {
+  .player-panel {
+    flex-wrap: wrap;
+  }
+
+  .progress-area {
+    width: 100%;
+  }
+
+  .world-scene {
+    height: 260px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .world-heading {
+    align-items: flex-start;
+  }
+}
