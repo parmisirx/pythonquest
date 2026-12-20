@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Quest | ماجراجویی در الریا</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <section id="intro-screen" class="screen">
+    <div class="intro-card">
+      <div class="logo">✦ PYTHON QUEST ✦</div>
+      <h1>به سرزمین الریا خوش آمدی</h1>
+      <p>هر جادو با یک خط کد آغاز می‌شود...</p>
+      <label for="player-name-input">نام ماجراجوی جدید:</label>
+      <input id="player-name-input" placeholder="نامت را وارد کن">
+      <button id="start-button">شروع ماجراجویی ✨</button>
+    </div>
+  </section>
+
+  <main id="game-screen" class="hidden">
+
+    <header class="topbar">
+      <div>
+        <strong>✦ PYTHON QUEST</strong>
+        <small>سرزمین جادویی الریا</small>
+      </div>
+      <div class="stats">
+        <span>⭐ <b id="xp">0</b> XP</span>
+        <span>🪙 <b id="coins">0</b></span>
+      </div>
+    </header>
+
+    <section class="player-panel">
+      <span>🧙</span>
+      <div>
+        <strong id="player-display-name">ماجراجو</strong>
+        <small>در جست‌وجوی کریستال جادویی</small>
+      </div>
+      <div class="progress-area">
+        <div class="progress-track">
+          <div id="progress-bar"></div>
+        </div>
+        <small id="progress-text">۰ از ۵ مأموریت</small>
+      </div>
+    </section>
+
+    <section class="world-panel">
+      <div class="world-heading">
+        <div>
+          <small>منطقه‌ی فعلی</small>
+          <h2 id="world-title">روستای فراموش‌شده</h2>
+        </div>
+        <button id="map-button">🗺️ نقشه جهان</button>
+      </div>
+
+      <div id="world-scene" class="world-scene village">
+        <div class="scene-sky">✦　☾　✧　✦</div>
+        <div class="scene-decor" id="scene-decor">🏚️　🌳　🏡　🌲</div>
+        <div id="mentor-character" class="character">🧙‍♂️</div>
+        <div id="player" class="character player">🧙</div>
+        <div id="byte-character" class="character byte">🐈‍⬛</div>
+        <div class="scene-ground"></div>
+      </div>
+
+      <div class="movement">
+        <span>حرکت در جهان:</span>
+        <button data-move="left">◀</button>
+        <button data-move="up">▲</button>
+        <button data-move="down">▼</button>
+        <button data-move="right">▶</button>
+        <small>یا از کلیدهای جهت‌نما استفاده کن.</small>
+      </div>
+
+      <div class="world-message" id="world-message">
+        الدین: سلام ماجراجو! آماده‌ای جادوی پایتون را یاد بگیری؟
+      </div>
+
+      <div class="action-buttons">
+        <button id="mentor-button">💬 صحبت با الدین</button>
+        <button id="editor-button">⌨️ مأموریت آموزشی</button>
+      </div>
+    </section>
+
+    <section class="tool-panel">
+      <button id="inventory-button">🎒 کوله‌پشتی</button>
+      <button id="spellbook-button">📖 کتاب جادو</button>
+    </section>
+
+    <section class="chapters-panel">
+      <h3>مناطق الریا</h3>
+      <div class="chapter-grid">
+        <button class="chapter" id="chapter-1" data-chapter="0">🏡<span>روستای فراموش‌شده</span></button>
+        <button class="chapter locked" id="chapter-2" data-chapter="1">🌲<span>جنگل افسون‌شده</span></button>
+        <button class="chapter locked" id="chapter-3" data-chapter="2">🏔️<span>کوهستان یخی</span></button>
+        <button class="chapter locked" id="chapter-4" data-chapter="3">🏰<span>قلمرو طلسم‌ها</span></button>
+        <button class="chapter locked" id="chapter-5" data-chapter="4">💎<span>قلعه کریستال</span></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dialogue -->
+  <div id="dialogue-box" class="popup hidden">
+    <div class="popup-card">
+      <h2>🧙‍♂️ الدین</h2>
+      <p id="dialogue-text"></p>
+      <button id="dialogue-close">ادامه</button>
+    </div>
+  </div>
+
+  <!-- Mission -->
+   <div id="mission-box" class="popup hidden">
+    <div class="popup-card">
+      <button class="close-button" id="mission-close">✕</button>
+      <div id="mission-icon" class="big-icon">✨</div>
+      <h2 id="mission-title"></h2>
+      <p id="mission-description"></p>
+      <div class="lesson-box">
+        <strong>درس امروز:</strong>
+        <p id="mission-lesson"></p>
+      </div>
+      <div class="lesson-box">
+        <strong>مأموریت:</strong>
+        <p id="mission-task"></p>
+      </div>
+      <button id="mission-start">شروع آموزش</button>
+    </div>
+  </div>
+
+  <!-- Code Editor -->
+  <div id="editor-box" class="popup hidden">
+    <div class="popup-card editor-card">
+      <button class="close-button" id="editor-close">✕</button>
+      <h2 id="editor-title">آزمایشگاه جادو</h2>
+      <p id="editor-description"></p>
+      <div class="lesson-box">
+        <strong>نمونه کد:</strong>
+        <pre id="example-code"></pre>
+      </div>
+      <label for="code-input">کد خودت را بنویس:</label>
+      <textarea id="code-input" spellcheck="false" placeholder="کد پایتون را اینجا بنویس..."></textarea>
+      <button id="hint-button" class="secondary">💡 راهنمایی</button>
+      <p id="hint-message"></p>
+      <button id="run-button">▶ بررسی کد</button>
+      <div id="code-result"></div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div id="map-box" class="popup hidden">
+    <div class="popup-card">
+      <button class="close-button" id="map-close">✕</button>
+      <h2>🗺️ نقشه سرزمین الریا</h2>
+      <p>مناطق بازشده را انتخاب کن.</p>
+      <div id="map-regions" class="map-regions"></div>
+    </div>
+  </div>
+
+  <!-- Inventory -->
+  <div id="inventory-box" class="popup hidden">
+    <div class="popup-card">
+      <button class="close-button" id="inventory-close">✕</button>
+      <h2>🎒 کوله‌پشتی</h2>
+      <div id="inventory-items"></div>
+    </div>
+  </div>
+
+  <!-- Spellbook -->
+  <div id="spellbook-box" class="popup hidden">
+    <div class="popup-card">
+      <button class="close-button" id="spellbook-close">✕</button>
+      <h2>📖 کتاب جادو</h2>
+      <div id="spellbook-content"></div>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div id="success-box" class="popup hidden">
+    <div class="popup-card">
+      <div class="big-icon">💎</div>
+      <h2>مأموریت با موفقیت انجام شد!</h2>
+      <p id="success-message"></p>
+      <p id="success-reward"></p>
+      <button id="success-continue">ادامه ماجراجویی</button>
+    </div>
+  </div>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
